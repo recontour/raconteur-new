@@ -17,7 +17,7 @@ const SYSTEM_RULES = `
 `;
 
 export async function startGame(detective: string) {
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.5-pro" });
 
   const prompt = `
     You are the Game Master for a noir detective text adventure.
@@ -54,7 +54,7 @@ export async function startGame(detective: string) {
 }
 
 export async function continueGame(history: any[], userChoice: string) {
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.5-pro" });
 
   const prompt = `
     CONTINUE THE STORY.
