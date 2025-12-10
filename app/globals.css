@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
+/* 1. DEFINE THE VARIABLES */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* DEFAULT (DARK / NOIR) */
+  --background: #050505;
+  --foreground: #d4d4d8; /* zinc-300 */
+  --accent: #ffffff;
+  --panel: rgba(20, 20, 20, 0.8); /* Glass effect */
+  --border: rgba(255, 255, 255, 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="paper"] {
+  /* PAPER MODE (1890s Style) */
+  --background: #f0e6d2; /* Parchment */
+  --foreground: #2c241b; /* Dark Brown Ink */
+  --accent: #000000;
+  --panel: rgba(230, 220, 200, 0.8);
+  --border: rgba(0, 0, 0, 0.1);
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* --- THE NOIR TEXTURE --- */
+.noir-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* --- UTILITY CLASSES (Optional, for direct HTML use) --- */
+@layer utilities {
+  .text-theme-accent {
+    color: var(--accent);
+  }
+}
+
+/* --- COMPONENT STYLES --- */
+@layer components {
+  .detective-card {
+    /* Standard Tailwind utilities */
+    @apply relative border backdrop-blur-sm 
+           /* CHANGED: h-64 -> h-32 (Half height), p-6 -> p-4 */
+           p-4 w-full h-24 flex flex-row items-center justify-between
+           transition-all duration-300 ease-out cursor-pointer overflow-hidden
+           active:scale-95 active:brightness-110 gap-4;
+
+    /* Custom Theme Colors */
+    background-color: var(--panel);
+    border-color: var(--border);
+  }
+
+  .card-title {
+    /* CHANGED: text-2xl -> text-lg (Smaller font) */
+    @apply font-serif text-lg tracking-[0.2em] 
+           transition-colors duration-1000 z-10 uppercase;
+
+    color: var(--accent);
+  }
 }
